@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ትምህርቲ ትህድስቲ</title>
-<meta property="og:title" content="ትምህርቲ ትህድስቲ 2027 – Confirmation Class">
-<meta property="og:image" content="https://kbrabissak-blip.github.io/confirmation/hero_3.jpg">
-<meta property="og:type" content="website"><meta property="og:url" content="https://kbrabissak-blip.github.io/confirmation/"><meta property="og:description" content="9 ትምህርትታት ትህድስቲ – ቪድዮ፡ ትምህርቲ፡ ፈተና። Eritrean Lutheran Ministries"><meta property="og:image:width" content="900"><meta property="og:image:height" content="473"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kbrabissak-blip.github.io/confirmation/hero_3.jpg">
+<link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:search" content="A Tigrinya-language Lutheran confirmation class course. Students pick a lesson, watch its video on YouTube, read the teaching with full Bible verses, answer review questions and take a short multiple-choice quiz with a score. Deep navy pages with gold accents, built for phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
@@ -94,7 +92,7 @@ function body(b){return b.map(x=>{const k=x[0];
  return'';}).join('')}
 function home(){
  $('#hk').textContent='ትምህርቲ ትህድስቲ · Confirmation';$('#ht').textContent='ትምህርቲ ትህድስቲ';$('#hs').textContent='ትምህርቲ ምረጽ፡ ቪድዮ ርአ፡ ኣንብብ፡ ፈተና ውሰድ።';
- $('#m').innerHTML=`<img class="hero" src="hero_3.jpg" alt="ትምህርቲ ትህድስቲ"><div class="list">${D.map(L=>{const s=store.get('conf-score-'+L.num);if(!isOpen(L.num))return`<div class="item lock"><div class="n">🔒</div><div><b>${e(L.title)}</b><span>ይኽፈት፦ ${fmt(openDate(L.num))}</span></div></div>`;return`<a class="item" href="#lesson-${L.num}"><div class="n">${L.num}</div><div><b>${e(L.title)}</b><span>${e(L.en)}</span></div>${s?`<div class="sc">✓ ${s.b}/${s.t}</div>`:''}</a>`}).join('')}</div>`;
+ $('#m').innerHTML=`<img class="hero" src="thumb.png" alt="ትምህርቲ ትህድስቲ"><div class="list">${D.map(L=>{const s=store.get('conf-score-'+L.num);if(!isOpen(L.num))return`<div class="item lock"><div class="n">🔒</div><div><b>${e(L.title)}</b><span>ይኽፈት፦ ${fmt(openDate(L.num))}</span></div></div>`;return`<a class="item" href="#lesson-${L.num}"><div class="n">${L.num}</div><div><b>${e(L.title)}</b><span>${e(L.en)}</span></div>${s?`<div class="sc">✓ ${s.b}/${s.t}</div>`:''}</a>`}).join('')}</div>`;
 }
 function lesson(L){
  $('#hk').textContent='ትምህርቲ '+L.num;$('#ht').textContent=L.title;$('#hs').textContent=L.en;
