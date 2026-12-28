@@ -18,13 +18,13 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:17pt/1.75 "Noto Serif Ethiopic","Noto Sans Ethiopic",serif}
 a{color:inherit}
-header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:22px 18px 26px}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:22px 18px 26px;text-align:center}
 header .k{font:600 13pt "Noto Sans Ethiopic";color:var(--gold2)}
 header h1{font:700 22pt/1.25 "Noto Sans Ethiopic";margin:6px 0}
 header p{margin:0;color:#c9d2e8;font:14pt "Noto Sans Ethiopic"}
 main{max-width:760px;margin:0 auto;padding:16px}
 .hero{width:100%;border-radius:14px;display:block;margin:4px 0 16px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
-.today{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:18px;text-decoration:none;display:block}
+.today{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:18px;text-decoration:none;display:block;text-align:center}
 .today b{color:var(--gold2);font-family:"Noto Sans Ethiopic"}
 .mon{font:700 22pt "Noto Sans Ethiopic";color:var(--navy);margin:22px 0 8px;border-bottom:2px solid var(--gold);padding-bottom:4px}
 .item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;text-decoration:none}
@@ -65,7 +65,7 @@ footer{text-align:center;color:var(--mute);font:13px "Noto Sans Ethiopic";paddin
 </style>
 </head>
 <body>
-<header><div class="k">ናይ ሮቡዕ መጽናዕቲ መጽሓፍ ቅዱስ · 2027</div><h1 id="ht">ብቃል ኣምላኽ ሓድሕዳዊ ምትህንናጽ</h1><p id="hs">ብጸጋ ኣምላኽ ዝምራሕ ክርስትያናዊ ናብራ · ቲቶስ 2፡11–14</p></header>
+<header><div class="k">ናይ ሮቡዕ መጽናዕቲ መጽሓፍ ቅዱስ · 2027</div><h1 id="ht">ብቃል ኣምላኽ ሓድሕዳዊ ምትህንናጽ</h1><p id="hs">ብጸጋ ኣምላኽ ዝምራሕ ክርስትያናዊ ናብራ · ቲቶስ 2፡⁠11⁠–⁠14</p></header>
 <main id="m"></main>
 <script>
 {
@@ -74,9 +74,10 @@ const MON=['ጥሪ','ለካቲት','መጋቢት','ሚያዝያ','ግንቦት',
 const WD=['ሰንበት','ሰኑይ','ሰሉስ','ሮቡዕ','ሓሙስ','ዓርቢ','ቀዳም'];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const openAt=L=>{const d=pd(L.open);d.setHours(7,0,0,0);return d};
+const openAt=L=>{const d=pd(L.open);d.setHours(3,0,0,0);return d};
 const PV=(()=>{try{return +new URLSearchParams(location.search).get('preview')||0}catch(x){return 0}})();
 const isOpen=L=>L.n<=PV||new Date()>=openAt(L);
+const fu=d=>`${MON[d.getMonth()]} ${String(d.getDate()).padStart(2,'0')}, ${d.getFullYear()}`;
 const fd=d=>`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
 const todayKey=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
 const vs=t=>e(t).replace(/(^|[።፣፤፡፥!?,.;:] ?|\s)(\d+(?:-\d+)?) /g,(m,a,n)=>`${a}<sup>${n}</sup>`);
@@ -84,17 +85,17 @@ const get=k=>{try{return localStorage.getItem(k)||''}catch(x){return ''}};
 const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(x){}};
 const $=s=>document.querySelector(s);
 function home(){
-  $('#ht').textContent='ብቃል ኣምላኽ ሓድሕዳዊ ምትህንናጽ';$('#hs').textContent='ብጸጋ ኣምላኽ ዝምራሕ ክርስትያናዊ ናብራ · ቲቶስ 2፡11–14';
+  $('#ht').textContent='ብቃል ኣምላኽ ሓድሕዳዊ ምትህንናጽ';$('#hs').textContent='ብጸጋ ኣምላኽ ዝምራሕ ክርስትያናዊ ናብራ · ቲቶስ 2፡⁠11⁠–⁠14';
   const tk=todayKey();let cur=D.find(L=>L.days.some(d=>d[0]===tk));
   let h='<img class="hero" src="preview.jpg" alt="">';
   if(cur&&isOpen(cur))h+=`<a class="today" href="#l-${cur.n}"><b>ናይ ሎሚ ንባብ</b><br>ትምህርቲ ${cur.n}፦ ${e(cur.word)} — መዓልታዊ ንባብን ትምህርትን ክፈት</a>`;
-  else{const nx=D.find(L=>!isOpen(L));if(nx)h+=`<div class="today"><b>ዝቕጽል</b><br>ትምህርቲ ${nx.n}፦ ${e(nx.word)} — ይኽፈት፦ ${fd(openAt(nx))}፡ ሰዓት 7፡00 ንግሆ</div>`}
+  else{const nx=D.find(L=>!isOpen(L));if(nx)h+=`<div class="today"><b>ዝቕጽል</b><br>${nx.n}ይ ትምህርቲ ${fu(openAt(nx))} ሰዓት 3፡00 ንግሆ ይኽፈት</div>`}
   let m='';
   for(const L of D){
     if(L.month!==m){m=L.month;h+=`<div class="mon">${e(m)} 2027</div>`}
     const c=cur&&cur.n===L.n?' cur':'';
     h+=isOpen(L)?`<a class="item${c}" href="#l-${L.n}"><div class="n">${L.n}</div><div><b>${e(L.word)}</b><span>${e(L.sub)} · ${e(L.date)}</span></div></a>`
-      :`<div class="item lock"><div class="n">🔒</div><div><b>${L.n}. ${e(L.word)}</b><span>ይኽፈት፦ ${fd(openAt(L))}፡ ሰዓት 7፡00 ንግሆ</span></div></div>`;
+      :`<div class="item lock"><div class="n">🔒</div><div><b>${L.n}. ${e(L.word)}</b><span>${L.n}ይ ትምህርቲ ${fu(openAt(L))} ሰዓት 3፡00 ንግሆ ይኽፈት</span></div></div>`;
   }
   $('#m').innerHTML=h;scrollTo(0,0);
 }
@@ -128,7 +129,7 @@ function lesson(L){
 function route(){
   const m=location.hash.match(/^#l-(\d+)$/),L=m&&D[+m[1]-1];
   if(L&&isOpen(L))lesson(L);
-  else if(L)$('#m').innerHTML=`<div class="lockbox">🔒<br>ትምህርቲ ${L.n} ገና ኣይተኸፍተን።<br>ይኽፈት፦ ${fd(openAt(L))}፡ ሰዓት 7፡00 ንግሆ<br><br><a class="btn" href="#">← ናብ ዝርዝር</a></div>`;
+  else if(L)$('#m').innerHTML=`<div class="lockbox">🔒<br>${L.n}ይ ትምህርቲ ገና ኣይተኸፍተን።<br>${fu(openAt(L))} ሰዓት 3፡00 ንግሆ ይኽፈት<br><br><a class="btn" href="#">← ናብ ዝርዝር</a></div>`;
   else home();
 }
 addEventListener('hashchange',route);route();
