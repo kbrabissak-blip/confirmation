@@ -105,14 +105,14 @@ function lesson(L){
   const nav=`<div class="nav"><a href="#">← ኩሉ ትምህርትታት</a>${nx&&isOpen(nx)?`<a href="#l-${nx.n}">ትምህርቲ ${nx.n} →</a>`:pv?`<a href="#l-${pv.n}">← ትምህርቲ ${pv.n}</a>`:''}</div>`;
   const tk=todayKey(),K=`wb27_${L.n}_`;
   let h=nav+`<div class="lh"><div class="k">ትምህርቲ ${L.n} · ${e(L.month)} 2027</div><h2>${e(L.word)}</h2><div class="sub">${e(L.sub)}</div></div>
-  <div class="meta"><b>ዋና ክፍሊ ቃል ኣምላኽ፦</b> ${e(L.main)}<br><b>ዕለት፦</b> ${e(L.date)}</div>`;
+  <div class="meta">${e(L.main)}<br><b>ዕለት፦</b> ${e(L.date)}</div>`;
   h+=L.intro.map(p=>`<p>${e(p)}</p>`).join('');
   h+=`<ul class="b">${L.bullets.map(b=>`<li>${e(b)}</li>`).join('')}</ul>`;
-  h+='<h3>ደገፍቲ ጥቕስታት</h3>'+L.sup.map(([r,v])=>`<div class="v"><div class="r">${e(r)}</div>${v.map(x=>`<div>${vs(x)}</div>`).join('')}</div>`).join('');
-  h+='<h3>ሕቶታት ንዘተ</h3><ol class="q">'+L.qs.map((q,i)=>`<li>${e(q)}</li>`).join('')+'</ol>';
+  h+=L.sup.map(([r,v])=>`<div class="v"><div class="r">${e(r)}</div>${v.map(x=>`<div>${vs(x)}</div>`).join('')}</div>`).join('');
+  h+='<ol class="q">'+L.qs.map((q,i)=>`<li>${e(q)}</li>`).join('')+'</ol>';
   h+='<h3>ሕግን ወንጌልን</h3>'+L.lg.map(p=>`<p>${e(p)}</p>`).join('');
   h+=`<div class="kv"><div class="v" style="border:0;background:none;padding:0;margin:0"><div class="r">${e(L.key[0])}</div>${L.key[1].map(x=>`<div>${vs(x)}</div>`).join('')}</div></div>`;
-  h+=L.msg.map(p=>`<div class="km"><b>ቀንዲ መልእኽቲ፦</b> ${e(p)}</div>`).join('');
+  h+=L.msg.map(p=>`<div class="km">${e(p)}</div>`).join('');
   h+=`<h3>✎ ተወሳኺ ሓሳብ</h3><textarea data-k="${K}notes" rows="4" placeholder="ሓሳብካ ወይ ናይ ጸሎት ዝርዝር…"></textarea>`;
   const f=pd(L.days[0][0]),t=pd(L.days[L.days.length-1][0]);
   h+=`<h3>መዓልታዊ ንባብ መጽሓፍ ቅዱስ</h3><p style="font:13pt 'Noto Sans Ethiopic';color:var(--mute);margin-top:-4px">ዕለት ${fd(f)} – ${fd(t)}</p>`;
